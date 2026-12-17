@@ -27,4 +27,4 @@ Python, Flask, SQLite, HTML/CSS, Jinja2, Chart.js
 - Deploying a web app
 
 ## Live demo
-Coming soon
+(https://expense-tracker-harshitha.onrender.com)
