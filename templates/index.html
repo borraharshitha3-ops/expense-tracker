@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <h1>Expense Tracker</h1>
+    <p><a href="/add-sample">Add a sample expense</a></p>
+
+    {% if expenses %}
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Note</th>
+        </tr>
+        {% for e in expenses %}
+        <tr>
+            <td>{{ e["date"] }}</td>
+            <td>{{ e["category"] }}</td>
+            <td>{{ e["amount"] }}</td>
+            <td>{{ e["note"] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>No expenses yet.</p>
+    {% endif %}
+</body>
+</html>
