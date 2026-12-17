@@ -2,37 +2,55 @@
 <html>
 <head>
     <title>Expense Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; }
-        form.add { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+        form.row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
         input, select, button { padding: 8px; }
-        table { width: 100%; border-collapse: collapse; }
+        table { width: 100%; border-collapse: collapse; margin-top: 16px; }
         th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
         th { background: #f0f0f0; }
         .total { font-size: 18px; margin: 16px 0; }
         .del { background: #e74c3c; color: white; border: none; cursor: pointer; }
+        .chart-box { max-width: 320px; margin: 20px auto; }
     </style>
 </head>
 <body>
     <h1>Expense Tracker</h1>
 
-    <form class="add" action="/add" method="POST">
+    <h3>Add expense</h3>
+    <form class="row" action="/add" method="POST">
         <input type="number" step="0.01" name="amount" placeholder="Amount" required>
         <select name="category" required>
-            <option>Food</option>
-            <option>Travel</option>
-            <option>Shopping</option>
-            <option>Bills</option>
-            <option>Other</option>
+            {% for c in categories %}
+            <option>{{ c }}</option>
+            {% endfor %}
         </select>
         <input type="date" name="date" required>
         <input type="text" name="note" placeholder="Note">
         <button type="submit">Add</button>
     </form>
 
+    <h3>Filter</h3>
+    <form class="row" action="/" method="GET">
+        <input type="month" name="month" value="{{ month }}">
+        <select name="category">
+            <option value="">All categories</option>
+            {% for c in categories %}
+            <option value="{{ c }}" {% if c == selected_category %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Apply</button>
+        <a href="/" style="align-self:center;">Clear</a>
+    </form>
+
     <p class="total"><strong>Total spent: {{ total }}</strong></p>
 
     {% if expenses %}
+    <div class="chart-box">
+        <canvas id="categoryChart"></canvas>
+    </div>
+
     <table>
         <tr>
             <th>Date</th>
@@ -55,8 +73,18 @@
         </tr>
         {% endfor %}
     </table>
+
+    <script>
+        new Chart(document.getElementById("categoryChart"), {
+            type: "pie",
+            data: {
+                labels: {{ chart_labels | tojson }},
+                datasets: [{ data: {{ chart_values | tojson }} }]
+            }
+        });
+    </script>
     {% else %}
-    <p>No expenses yet.</p>
+    <p>No expenses found.</p>
     {% endif %}
 </body>
 </html>
