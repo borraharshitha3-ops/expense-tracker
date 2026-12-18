@@ -1,34 +1,106 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>{{ "Log in" if mode == "login" else "Register" }}</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ "Log in" if mode == "login" else "Sign up" }} | SpendWise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: Arial, sans-serif; max-width: 360px; margin: 80px auto; }
-        input, button { width: 100%; padding: 10px; margin: 6px 0; box-sizing: border-box; }
-        button { background: #2d7ff9; color: white; border: none; cursor: pointer; }
-        .msg { background: #fff3cd; padding: 8px; margin-bottom: 12px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(160deg, #6d4aff 0%, #a78bfa 55%, #e9defe 100%);
+            padding: 20px; position: relative; overflow: hidden;
+        }
+        .blob { position: absolute; border-radius: 50%; background: rgba(255,255,255,.15); }
+        .b1 { width: 320px; height: 320px; top: -90px; left: -90px; }
+        .b2 { width: 220px; height: 220px; bottom: -60px; right: -40px; }
+        .b3 { width: 120px; height: 120px; top: 58%; left: 6%; }
+        .wrap { width: 100%; max-width: 380px; position: relative; z-index: 1; }
+        .brand { text-align: center; color: #fff; margin-bottom: 18px; }
+        .brand h1 { font-size: 28px; font-weight: 700; }
+        .brand p { font-size: 13px; opacity: .85; }
+        .balance {
+            background: rgba(255,255,255,.22); backdrop-filter: blur(8px);
+            border-radius: 20px; padding: 14px 20px; margin-bottom: 16px;
+            color: #fff; display: flex; justify-content: space-between; align-items: center;
+        }
+        .balance small { font-size: 11px; opacity: .85; display: block; }
+        .balance strong { font-size: 22px; }
+        .chip { background: #fff; color: #6d4aff; font-size: 11px; font-weight: 600;
+                padding: 6px 10px; border-radius: 999px; }
+        .card {
+            background: #fff; border-radius: 28px; padding: 28px 24px;
+            box-shadow: 0 20px 50px rgba(60, 30, 160, .3);
+        }
+        .card h2 { font-size: 20px; color: #1f1b3a; margin-bottom: 4px; }
+        .card .sub { font-size: 13px; color: #8a86a3; margin-bottom: 18px; }
+        .msg { background: #f3edff; color: #5b3bd6; padding: 10px 12px;
+               border-radius: 12px; font-size: 13px; margin-bottom: 14px; }
+        .field { position: relative; margin-bottom: 12px; }
+        .field span { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 16px; }
+        .field input {
+            width: 100%; padding: 14px 16px 14px 46px; border: 1.5px solid #ece8f8;
+            border-radius: 14px; font-size: 14px; font-family: inherit; background: #faf9ff; outline: none;
+        }
+        .field input:focus { border-color: #8b6cff; background: #fff; }
+        button {
+            width: 100%; padding: 14px; border: none; border-radius: 14px; margin-top: 6px;
+            background: linear-gradient(135deg, #6d4aff, #8b6cff); color: #fff;
+            font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer;
+            box-shadow: 0 8px 20px rgba(109, 74, 255, .4);
+        }
+        button:hover { opacity: .92; }
+        .switch { text-align: center; font-size: 13px; color: #8a86a3; margin-top: 16px; }
+        .switch a { color: #6d4aff; font-weight: 600; text-decoration: none; }
     </style>
 </head>
 <body>
-    <h1>Expense Tracker</h1>
-    <h3>{{ "Log in" if mode == "login" else "Create account" }}</h3>
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
 
-    {% with messages = get_flashed_messages() %}
-        {% for m in messages %}
-            <div class="msg">{{ m }}</div>
-        {% endfor %}
-    {% endwith %}
+    <div class="wrap">
+        <div class="brand">
+            <h1>💸 SpendWise</h1>
+            <p>All your finances in one place</p>
+        </div>
 
-    <form method="POST" action="{{ '/login' if mode == 'login' else '/register' }}">
-        <input type="text" name="username" placeholder="Username" required>
-        <input type="password" name="password" placeholder="Password" required>
-        <button type="submit">{{ "Log in" if mode == "login" else "Register" }}</button>
-    </form>
+        <div class="balance">
+            <div><small>Total balance</small><strong>₹ 12,450.00</strong></div>
+            <div class="chip">This month</div>
+        </div>
 
-    {% if mode == "login" %}
-        <p>No account? <a href="/register">Register</a></p>
-    {% else %}
-        <p>Already have an account? <a href="/login">Log in</a></p>
-    {% endif %}
+        <div class="card">
+            <h2>{{ "Welcome back" if mode == "login" else "Create account" }}</h2>
+            <p class="sub">{{ "Log in to track your spending" if mode == "login" else "Start tracking in under a minute" }}</p>
+
+            {% with messages = get_flashed_messages() %}
+                {% for m in messages %}
+                    <div class="msg">{{ m }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST" action="{{ '/login' if mode == 'login' else '/register' }}">
+                <div class="field"><span>👤</span>
+                    <input type="text" name="username" placeholder="Username" required>
+                </div>
+                <div class="field"><span>🔒</span>
+                    <input type="password" name="password" placeholder="Password (6+ characters)" required>
+                </div>
+                <button type="submit">{{ "Log in" if mode == "login" else "Sign up" }}</button>
+            </form>
+
+            <p class="switch">
+                {% if mode == "login" %}
+                    New here? <a href="/register">Create account</a>
+                {% else %}
+                    Already have an account? <a href="/login">Log in</a>
+                {% endif %}
+            </p>
+        </div>
+    </div>
 </body>
 </html>
